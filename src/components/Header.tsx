@@ -5,14 +5,16 @@ import {
   InputAdornment,
   OutlinedInput,
   Container,
-  Button
+  Button,
+  IconButton,
+  Tooltip
 } from '@mui/material';
-import { Search as SearchIcon, Add as AddIcon, Dashboard as DashboardIcon } from '@mui/icons-material';
+import { Search as SearchIcon, Add as AddIcon, Dashboard as DashboardIcon, Archive as ArchiveIcon } from '@mui/icons-material';
 import { useNoteStore } from '../store/useNoteStore';
 import NoteEditorModal from './NoteEditorModal';
 
 const Header = () => {
-  const { searchQuery, setSearchQuery } = useNoteStore();
+  const { searchQuery, setSearchQuery, showArchived, setShowArchived } = useNoteStore();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
@@ -42,20 +44,38 @@ const Header = () => {
             </Typography>
           </Box>
 
-          {/* Add Button */}
-          <Button
-            variant="contained"
-            onClick={() => setIsModalOpen(true)}
-            sx={{
-                minWidth: '48px',
-                width: '48px',
-                height: '48px',
-                borderRadius: 3,
-                p: 0
-            }}
-          >
-            <AddIcon />
-          </Button>
+          {/* Action Buttons */}
+          <Box sx={{ display: 'flex', gap: 1 }}>
+            <Tooltip title={showArchived ? "View Active Notes" : "View Archive"}>
+              <IconButton
+                onClick={() => setShowArchived(!showArchived)}
+                sx={{
+                  color: showArchived ? '#fbbc05' : '#333',
+                  backgroundColor: showArchived ? '#333' : 'transparent',
+                  border: '2px solid #333',
+                  '&:hover': {
+                    backgroundColor: showArchived ? '#555' : 'rgba(0,0,0,0.05)'
+                  }
+                }}
+              >
+                <ArchiveIcon />
+              </IconButton>
+            </Tooltip>
+
+            <Button
+              variant="contained"
+              onClick={() => setIsModalOpen(true)}
+              sx={{
+                  minWidth: '48px',
+                  width: '48px',
+                  height: '48px',
+                  borderRadius: 3,
+                  p: 0
+              }}
+            >
+              <AddIcon />
+            </Button>
+          </Box>
         </Box>
 
         {/* Search Bar */}

@@ -8,13 +8,21 @@ export const useNoteStore = create<NoteStore>()(
     (set) => ({
       notes: [],
       searchQuery: '',
+      showArchived: false,
 
       setSearchQuery: (query) => set({ searchQuery: query }),
+      setShowArchived: (show) => set({ showArchived: show }),
 
       addNote: (note) =>
         set((state) => ({
           notes: [
             {
+              isPinned: false,
+              isArchived: false,
+              color: '#ffffff',
+              tags: [],
+              isChecklist: false,
+              checklistItems: [],
               ...note,
               id: uuidv4(),
               createdAt: new Date().toISOString(),
