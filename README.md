@@ -48,3 +48,4 @@ You can easily run this application in an isolated Docker container.
    docker run -p 5173:5173 keep-notes-app
    ```
 3. Open your browser and navigate to `http://localhost:5173`.
+
